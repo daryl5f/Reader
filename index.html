@@ -185,6 +185,7 @@
       .book-card:hover .b-remove, .book-card:focus-within .b-remove, .book-card .b-remove.confirm { opacity: 1; }
       .book-card .b-remove.confirm { background: var(--danger); }
       @media (hover: none) { .book-card .b-remove { opacity: .85; } }
+      .shelf-note { color: var(--ink-2); font-size: 13px; line-height: 1.7; margin: -4px 0 16px; }
       .shelf-empty { text-align: center; padding: 34px 20px; color: var(--ink-2); line-height: 1.8; font-size: 14.5px; }
       .shelf-empty .big { font-family: var(--serif); font-size: 19px; color: var(--ink); font-weight: 700; margin-bottom: 6px; }
 
@@ -588,7 +589,7 @@
       <div class="home-grid">
         <section class="hero">
           <h1>打开一本书，<br /><span class="hl">安安静静读下去</span></h1>
-          <p class="lede">选一本 EPUB 或 TXT 电子书，就能直接在这里翻页看。目录、搜索、书签、划线、朗读都备好了，手机上点屏幕左右两侧就能翻页，点中间进入沉浸阅读。</p>
+          <p class="lede">选一本 EPUB 或 TXT 电子书，就能直接在这里翻页看。目录、搜索、书签、划线、朗读都备好了，手机上点屏幕左右两侧就能翻页，点中间进入沉浸阅读。书和阅读进度保存在这台设备上，下次打开接着读。</p>
 
           <div class="dropzone" id="dropzone">
             <div class="dz-icon">
@@ -598,13 +599,13 @@
               </svg>
             </div>
             <p class="dz-title">把电子书拖到这里</p>
-            <p class="dz-sub">或点下面的按钮选择文件，可以一次选多本。书只在你这台设备的浏览器里打开，不会上传到任何地方。</p>
+            <p class="dz-sub">或点下面的按钮选择文件，可以一次选多本。书只在你这台设备的浏览器里打开，不会上传；导入后会保存在这台设备上，下次打开还在书架里，不用重新导入。</p>
             <button class="btn btn-primary" id="pickBtn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m17 8-5-5-5 5" /><path d="M12 3v12" /></svg>
               选择电子书
             </button>
             <input type="file" id="fileInput" accept=".epub,.txt,application/epub+zip,text/plain" multiple class="hidden" aria-label="选择 EPUB 或 TXT 文件" />
-            <div class="dz-formats"><span>EPUB</span><span>TXT</span><span>可多选</span><span>不上传</span></div>
+            <div class="dz-formats"><span>EPUB</span><span>TXT</span><span>可多选</span><span>不上传</span><span>本地保存</span></div>
           </div>
           <div class="error-box hidden" id="errorBox" role="alert"></div>
         </section>
@@ -633,7 +634,7 @@
           <section class="panel" aria-labelledby="statsHeading">
             <h2 id="statsHeading">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-              本次阅读
+              阅读记录
             </h2>
             <div class="stats-row">
               <div><div class="num" id="statMinutes">0</div><div class="lbl">阅读分钟</div></div>
@@ -665,9 +666,10 @@
             <input type="search" id="shelfSearch" placeholder="找书…" aria-label="在书架里找书" />
           </label>
         </h2>
+        <p class="shelf-note" id="storageNote">书架、进度、书签和笔记保存在这台设备的浏览器里，关掉页面再打开还在；清掉浏览器网站数据会一起清掉。</p>
         <div class="shelf-empty" id="shelfEmpty">
           <div class="big">书架还是空的</div>
-          打开过的书会放在这里，点封面就能接着上次的位置读。
+          打开过的书会保存在这台设备的书架里，关掉页面再打开，点封面就能接着上次的位置读。
         </div>
         <div class="shelf-grid hidden" id="shelfGrid"></div>
       </section>
@@ -693,6 +695,10 @@
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.4a9 9 0 0 1 0 13.2" /></svg>
             <div><b>朗读与护眼</b> <span>— 设置里能开启朗读（自动翻页）、屏幕常亮、全屏；字号、字体、行距、边距、亮度、五种主题随心调，也能切换上下滚动模式。</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><path d="M17 21v-8H7v8M7 3v5h8" /></svg>
+            <div><b>本地保存</b> <span>— 导入的书、阅读进度、书签、划线笔记和阅读偏好都存在这台设备的浏览器里，关掉页面再打开还在，不用重新导入。清掉浏览器网站数据会一起清掉，重要的书请保留原文件。</span></div>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" /></svg>
@@ -980,7 +986,7 @@
         sectionBlocks: [],    // 每章的块级元素
         blocksAll: [],        // [{el, section}]
         sectionBlockStart: [],
-        // 阅读偏好（本次打开期间）
+        // 阅读偏好（保存在本地，下次打开恢复）
         fontSize: 19,
         leading: 1.9,
         paraSpace: 0.85,
@@ -1617,6 +1623,260 @@
       function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
       function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
+      /* ================= 本地保存（IndexedDB） =================
+         书的原文件存在 books，进度/书签/划线存在 bookState（翻页时只写
+         这一小份，不重复写整本书），阅读偏好存在 meta。全部只在这台
+         设备的浏览器里，不经过任何服务器；清掉网站数据会一起清掉。 */
+      var libraryRestored = false;
+      var storageWarned = false;
+      var removedBeforeRestore = {};
+      var idbPromise = null;
+      function idbOpen() {
+        if (idbPromise) return idbPromise;
+        idbPromise = new Promise(function (resolve, reject) {
+          if (!window.indexedDB) { reject(new Error("no indexeddb")); return; }
+          var req = window.indexedDB.open("kanshu-reader", 1);
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains("books")) db.createObjectStore("books", { keyPath: "key" });
+            if (!db.objectStoreNames.contains("bookState")) db.createObjectStore("bookState", { keyPath: "key" });
+            if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "id" });
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error || new Error("indexeddb open failed")); };
+          req.onblocked = function () { reject(new Error("indexeddb blocked")); };
+        });
+        idbPromise.catch(function () { idbPromise = null; }); // 失败后允许下次重试
+        return idbPromise;
+      }
+      function idbRequest(storeName, mode, makeRequest) {
+        return idbOpen().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(storeName, mode);
+            var req = null, result;
+            try { req = makeRequest(tx.objectStore(storeName)); }
+            catch (e) { reject(e); return; }
+            if (req) {
+              req.onsuccess = function () { result = req.result; };
+              req.onerror = function () { reject(req.error); };
+            }
+            tx.oncomplete = function () { resolve(result); };
+            tx.onerror = function () { reject(tx.error); };
+            tx.onabort = function () { reject(tx.error || new Error("indexeddb aborted")); };
+          });
+        });
+      }
+      function warnStorageOnce() {
+        if (storageWarned) return;
+        storageWarned = true;
+        toast("本地保存没成功（浏览器存储可能已满或被禁用），这次打开期间仍可正常读", 5200);
+        var note = $("storageNote");
+        if (note) note.textContent = "本地保存没成功：浏览器存储可能已满或被禁用。书架和进度这次打开期间还在，关掉页面可能会丢。";
+      }
+      var storageNoteAt = 0;
+      function updateStorageNote(force) {
+        var note = $("storageNote");
+        if (!note || storageWarned || !navigator.storage || !navigator.storage.estimate) return;
+        var now = Date.now();
+        if (!force && now - storageNoteAt < 30000) return;
+        storageNoteAt = now;
+        navigator.storage.estimate().then(function (est) {
+          if (!est || !est.usage || storageWarned) return;
+          var mb = est.usage / 1048576;
+          var size = mb >= 0.1 ? mb.toFixed(1) + " MB" : Math.max(1, Math.round(est.usage / 1024)) + " KB";
+          note.textContent = "书架、进度、书签和笔记保存在这台设备的浏览器里（已占用约 " + size + "），关掉页面再打开还在；清掉浏览器网站数据会一起清掉。";
+        }).catch(function () {});
+      }
+      function requestPersistentStorage() {
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(function () {});
+        }
+      }
+      // 存原文件（只在导入时写一次）
+      function persistBookFile(item) {
+        if (!item || !libraryRestored || item._filePersisted) return;
+        var record = {
+          key: item.key,
+          sample: !!item.sample,
+          fileName: item.file ? item.file.name : "",
+          fileType: item.file ? item.file.type : "",
+          blob: item.file ? (item.file._blob || item.file) : null,
+          addedAt: item.addedAt || Date.now()
+        };
+        idbRequest("books", "readwrite", function (store) { return store.put(record); })
+          .then(function () { item._filePersisted = true; updateStorageNote(); })
+          .catch(warnStorageOnce);
+      }
+      // 存进度/书签/划线（小数据，翻页时频繁写也没关系）
+      function persistItem(item) {
+        if (!item || !libraryRestored) return;
+        var record = {
+          key: item.key,
+          ratio: item.ratio || 0,
+          anchor: item.anchor || null,
+          chapterTitle: item.chapterTitle || "",
+          lastRead: item.lastRead || Date.now(),
+          bookmarks: item.bookmarks || [],
+          highlights: item.highlights || []
+        };
+        idbRequest("bookState", "readwrite", function (store) { return store.put(record); })
+          .catch(warnStorageOnce);
+      }
+      function deletePersisted(key) {
+        if (!libraryRestored) { removedBeforeRestore[key] = true; return; }
+        idbRequest("books", "readwrite", function (store) { return store.delete(key); }).catch(function () {});
+        idbRequest("bookState", "readwrite", function (store) { return store.delete(key); })
+          .then(function () { updateStorageNote(true); }).catch(function () {});
+      }
+      var metaTimer = null;
+      function persistMeta() {
+        if (!libraryRestored) return;
+        clearTimeout(metaTimer);
+        var record = {
+          id: "main",
+          currentKey: state.current ? state.current.key : null,
+          prefs: {
+            fontSize: state.fontSize, leading: state.leading, paraSpace: state.paraSpace,
+            margin: state.margin, font: state.font, theme: state.theme,
+            themeAuto: state.themeAuto, brightness: state.brightness, mode: state.mode,
+            doublePage: state.doublePage, indent: state.indent, justify: state.justify,
+            hintShown: state.hintShown, ttsRate: state.tts.rate
+          },
+          stats: { readSeconds: state.session.readSeconds, pagesTurned: state.session.pagesTurned }
+        };
+        idbRequest("meta", "readwrite", function (store) { return store.put(record); })
+          .catch(warnStorageOnce);
+      }
+      function schedulePersistMeta() {
+        if (!libraryRestored) return;
+        clearTimeout(metaTimer);
+        metaTimer = setTimeout(persistMeta, 350);
+      }
+      function applyStoredPrefs(meta) {
+        if (!meta) return;
+        var p = meta.prefs || {};
+        if (typeof p.fontSize === "number") state.fontSize = clamp(Math.round(p.fontSize), 15, 28);
+        if (typeof p.leading === "number") state.leading = clamp(p.leading, 1.55, 2.3);
+        if ([0.4, 0.85, 1.3].indexOf(p.paraSpace) >= 0) state.paraSpace = p.paraSpace;
+        if (["narrow", "mid", "wide"].indexOf(p.margin) >= 0) state.margin = p.margin;
+        if (["serif", "sans", "kai"].indexOf(p.font) >= 0) state.font = p.font;
+        if (["white", "paper", "green", "night", "oled"].indexOf(p.theme) >= 0) state.theme = p.theme;
+        if (typeof p.themeAuto === "boolean") state.themeAuto = p.themeAuto;
+        if (typeof p.brightness === "number") state.brightness = clamp(Math.round(p.brightness), 35, 100);
+        if (["page", "scroll"].indexOf(p.mode) >= 0) state.mode = p.mode;
+        if (typeof p.doublePage === "boolean") state.doublePage = p.doublePage;
+        if (typeof p.indent === "boolean") state.indent = p.indent;
+        if (typeof p.justify === "boolean") state.justify = p.justify;
+        if (typeof p.hintShown === "boolean") state.hintShown = p.hintShown;
+        if ([0.8, 1, 1.2, 1.5, 2].indexOf(p.ttsRate) >= 0) state.tts.rate = p.ttsRate;
+        var st = meta.stats || {};
+        if (typeof st.readSeconds === "number") state.session.readSeconds = Math.max(state.session.readSeconds, st.readSeconds);
+        if (typeof st.pagesTurned === "number") state.session.pagesTurned = Math.max(state.session.pagesTurned, st.pagesTurned);
+      }
+      function fileFromRecord(record) {
+        if (!record.blob) return null;
+        var name = record.fileName || "book.epub";
+        try {
+          return new File([record.blob], name, { type: record.fileType || record.blob.type || "" });
+        } catch (e) {
+          // 老浏览器没有 File 构造器：包一层带 name 的对象，_blob 是原文件
+          var blob = record.blob;
+          return {
+            name: name, type: record.fileType || blob.type || "", size: blob.size, _blob: blob,
+            arrayBuffer: function () { return blob.arrayBuffer(); }
+          };
+        }
+      }
+      // 打开页面时恢复书架：重新解析存下的原文件，套回进度/书签/划线
+      function restoreLibrary() {
+        var meta = null;
+        return Promise.all([
+          idbRequest("books", "readonly", function (store) { return store.getAll(); }),
+          idbRequest("bookState", "readonly", function (store) { return store.getAll(); }),
+          idbRequest("meta", "readonly", function (store) { return store.get("main"); })
+        ]).then(function (results) {
+          var records = results[0] || [];
+          var stateByKey = {};
+          (results[1] || []).forEach(function (st) { stateByKey[st.key] = st; });
+          meta = results[2] || null;
+          if (!state.current) applyStoredPrefs(meta);
+          records = records.filter(function (r) { return !removedBeforeRestore[r.key]; });
+          records.sort(function (a, b) { return (b.addedAt || 0) - (a.addedAt || 0); });
+          if (!records.length) return null;
+          setLoading(true, "正在恢复书架…", 0);
+          var failed = [];
+          var chain = Promise.resolve();
+          records.forEach(function (record, i) {
+            chain = chain.then(function () {
+              var already = state.shelf.some(function (x) { return x.key === record.key; });
+              if (already || removedBeforeRestore[record.key]) return null;
+              setLoading(true, "正在恢复书架…（" + (i + 1) + "/" + records.length + "）", records.length ? i / records.length : 0);
+              var st = stateByKey[record.key] || {};
+              function makeItem(book, file) {
+                return {
+                  key: record.key, book: prepareBook(book), file: file, sample: !!record.sample,
+                  ratio: st.ratio || 0, anchor: st.anchor || null, chapterTitle: st.chapterTitle || "",
+                  lastRead: st.lastRead || record.addedAt || Date.now(),
+                  addedAt: record.addedAt || st.lastRead || Date.now(),
+                  bookmarks: Array.isArray(st.bookmarks) ? st.bookmarks : [],
+                  highlights: Array.isArray(st.highlights) ? st.highlights : [],
+                  _filePersisted: true
+                };
+              }
+              if (record.sample) {
+                state.shelf.push(makeItem(sampleBook(), null));
+                return null;
+              }
+              var file = fileFromRecord(record);
+              if (!file) { failed.push(record.fileName || "一本书"); return null; }
+              var isTxt = /\.txt$/i.test(file.name) || (file.type === "text/plain" && !/\.epub$/i.test(file.name));
+              return (isTxt ? parseTxt : parseEpub)(file).then(function (book) {
+                if (!state.shelf.some(function (x) { return x.key === record.key; })) {
+                  state.shelf.push(makeItem(book, file));
+                }
+              }).catch(function () { failed.push(record.fileName || file.name); });
+            });
+          });
+          return chain.then(function () {
+            setLoading(false);
+            state.shelf.sort(function (a, b) { return (b.addedAt || 0) - (a.addedAt || 0); });
+            if (!state.current && state.shelf.length) {
+              var current = null;
+              state.shelf.forEach(function (item) {
+                if (meta && item.key === meta.currentKey) current = item;
+              });
+              if (!current) {
+                current = state.shelf.slice().sort(function (a, b) {
+                  return (b.lastRead || 0) - (a.lastRead || 0);
+                })[0];
+              }
+              state.current = current;
+            }
+            if (failed.length) {
+              showError("书架里有 " + failed.length + " 本书没能恢复（" + failed.join("、") + "），文件可能已损坏；重新导入一次即可。");
+            }
+          });
+        }).catch(function () {
+          setLoading(false);
+          var note = $("storageNote");
+          if (note) note.textContent = "这个浏览器没法用本地保存（存储被禁用或在无痕模式里），书架和进度关掉页面后可能会丢。";
+        }).then(function () {
+          libraryRestored = true;
+          Object.keys(removedBeforeRestore).forEach(function (key) { deletePersisted(key); });
+          removedBeforeRestore = {};
+          applyTheme(state.themeAuto ? (DARK_MQ && DARK_MQ.matches ? "night" : "paper") : state.theme, true);
+          applyTypography();
+          applyModeClass();
+          els.stage.style.touchAction = state.mode === "page" ? "pan-y" : "auto";
+          updateTtsUI();
+          renderHome();
+          updateStorageNote(true);
+          // 恢复完成前导入的书，补存到本地
+          state.shelf.forEach(function (item) { persistBookFile(item); persistItem(item); });
+          persistMeta();
+        });
+      }
+
       var COVER_PALETTES = [
         ["#14665a", "#0b3d35"], ["#7c3f2c", "#4a2318"], ["#2c4a7c", "#16283f"],
         ["#6b4a8a", "#3c2654"], ["#8a6d1f", "#54400e"], ["#8a2f45", "#521a29"],
@@ -1667,6 +1927,8 @@
         state.current = item;
         state.book = prepareBook(item.book);
         item.lastRead = Date.now();
+        persistItem(item);
+        schedulePersistMeta();
         els.title.textContent = state.book.title;
         $("drawerTitle").textContent = state.book.title;
         $("drawerAuthor").textContent =
@@ -1695,6 +1957,7 @@
           computeLayout(anchorDesc ? { desc: anchorDesc } : { ratio: ratio });
           if (!state.hintShown) {
             state.hintShown = true;
+            schedulePersistMeta();
             $("hintOverlay").classList.remove("hidden");
           }
         });
@@ -1986,6 +2249,8 @@
           ? state.book.chapters[state.currentChapter].title : "";
         if (anchor) state.current.anchor = { path: anchor.path, blockIdx: anchor.blockIdx };
         state.current.lastRead = Date.now();
+        persistItem(state.current);
+        schedulePersistMeta();
       }
 
       function findTarget(path, fragment) {
@@ -2191,6 +2456,7 @@
         }
         renderBookmarks();
         updateBookmarkButton();
+        persistItem(state.current);
       }
       function renderBookmarks() {
         var list = $("bookmarkList");
@@ -2215,6 +2481,7 @@
               state.current.bookmarks = state.current.bookmarks.filter(function (x) { return x.id !== b.id; });
               renderBookmarks();
               updateBookmarkButton();
+              persistItem(state.current);
               toast("书签已删除");
             }
           }));
@@ -2411,6 +2678,7 @@
         }
         state.current.highlights.unshift(h);
         renderNotes();
+        persistItem(state.current);
         return h;
       }
       function deleteHighlight(id) {
@@ -2422,6 +2690,7 @@
           parent.normalize();
         });
         renderNotes();
+        persistItem(state.current);
         toast("划线已删除");
       }
       function renderNotes() {
@@ -2623,6 +2892,7 @@
         $("brightRange").value = String(state.brightness);
         $("brightVal").textContent = state.brightness + "%";
         els.dim.style.opacity = String((100 - state.brightness) / 100 * 0.62);
+        schedulePersistMeta();
       }
       function applyTheme(theme, silent) {
         state.theme = theme;
@@ -2631,6 +2901,7 @@
           sw.classList.toggle("active", sw.getAttribute("data-theme") === theme);
         });
         if (!silent) showChrome(false);
+        schedulePersistMeta();
       }
       function applyModeClass() {
         els.reader.classList.toggle("scroll-mode", state.mode === "scroll");
@@ -2906,25 +3177,30 @@
       }
       function removeFromShelf(item) {
         state.shelf = state.shelf.filter(function (x) { return x.key !== item.key; });
+        deletePersisted(item.key);
         if (item.book.blobUrls) item.book.blobUrls.forEach(function (u) { URL.revokeObjectURL(u); });
         if (state.current && state.current.key === item.key) {
           state.current = null;
           state.book = null;
         }
         renderHome();
+        persistMeta();
         toast("已从书架移除《" + item.book.title + "》");
       }
       function addToShelf(book, file, isSample) {
         var key = isSample ? "sample" : (file.name + ":" + file.size);
         var existing = null;
         state.shelf.forEach(function (x) { if (x.key === key) existing = x; });
-        if (existing) return existing;
+        if (existing) { persistBookFile(existing); return existing; }
         var item = {
           key: key, book: prepareBook(book), file: file || null, sample: !!isSample,
-          ratio: 0, anchor: null, chapterTitle: "", lastRead: Date.now(),
-          bookmarks: [], highlights: []
+          ratio: 0, anchor: null, chapterTitle: "", lastRead: Date.now(), addedAt: Date.now(),
+          bookmarks: [], highlights: [], _filePersisted: false
         };
         state.shelf.unshift(item);
+        persistBookFile(item);
+        persistItem(item);
+        requestPersistentStorage();
         return item;
       }
 
@@ -3349,6 +3625,7 @@
       $("doubleToggle").addEventListener("change", function () {
         state.doublePage = $("doubleToggle").checked;
         relayoutKeepingAnchor(true);
+        schedulePersistMeta();
       });
       $("indentToggle").addEventListener("change", function () {
         state.indent = $("indentToggle").checked;
@@ -3375,6 +3652,7 @@
         var i = RATES.indexOf(state.tts.rate);
         state.tts.rate = RATES[(i + 1) % RATES.length];
         updateTtsUI();
+        schedulePersistMeta();
         toast("语速 " + state.tts.rate + "×");
       });
       function toggleFullscreen() {
@@ -3414,9 +3692,9 @@
         if (document.visibilityState === "visible" && state.wakeOn && !state.wakeLock && "wakeLock" in navigator) {
           navigator.wakeLock.request("screen").then(function (lock) { state.wakeLock = lock; }).catch(function () {});
         }
-        if (document.visibilityState === "hidden") savePosition();
+        if (document.visibilityState === "hidden") { savePosition(); persistMeta(); }
       });
-      window.addEventListener("beforeunload", savePosition);
+      window.addEventListener("beforeunload", function () { savePosition(); persistMeta(); });
 
       /* ---- 尺寸变化 / 阅读计时 ---- */
       var resizeTimer = null;
@@ -3433,7 +3711,7 @@
         if (els.reader.classList.contains("hidden") || document.visibilityState !== "visible") return;
         state.session.readSeconds++;
         state.session.continuousSeconds++;
-        if (state.session.readSeconds % 20 === 0) renderStats();
+        if (state.session.readSeconds % 20 === 0) { renderStats(); schedulePersistMeta(); }
         if (state.session.continuousSeconds >= 1800) {
           state.session.continuousSeconds = 0;
           toast("已经读了半小时，抬头看看远处，歇歇眼睛", 5200);
@@ -3445,6 +3723,7 @@
       applyTheme(state.theme, true);
       applyTypography();
       renderHome();
+      restoreLibrary();
     </script>
   </body>
 </html>
